@@ -44,7 +44,19 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/
 --glow:0 0 18px rgba(60,216,250,.45),0 0 2px #7A50B4;--font-display:"Montserrat",sans-serif;--font-body:"Inter",system-ui,sans-serif;--font-lema:"Montserrat",sans-serif;--font-mono:"Inter",sans-serif}
 body{background:radial-gradient(ellipse at top,rgba(122,80,180,.35),transparent 60%),#050A1F}
 .marca{font-weight:900;font-size:clamp(2.1rem,9vw,3rem);text-transform:uppercase;text-shadow:0 0 12px rgba(60,216,250,.8),0 0 28px rgba(122,80,180,.8)}
-.lema{font-style:italic;font-weight:600;font-size:1.15rem;text-shadow:0 0 10px rgba(255,92,184,.7)}</style>
+.lema{font-style:italic;font-weight:600;font-size:1.15rem;text-shadow:0 0 10px rgba(255,92,184,.7)}
+.reproductor{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--accent);box-shadow:var(--glow,none)}
+.reproductor iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fachada{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.fachada img{width:100%;height:100%;object-fit:cover;display:block}
+.fachada .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:1.6rem;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.fachada:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.titulo-ep{margin:10px 2px 0;font-weight:600}
+.titulo-ep small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+.spotify{width:100%;height:232px;border:0;border-radius:12px;display:block;background:var(--surface);color-scheme:normal}
+button.boton{width:100%;font:inherit;text-align:left;cursor:pointer}
+.boton.activo{border-color:var(--accent)}
+</style>
 </head>
 <body>
 <main class="pagina">
@@ -53,9 +65,8 @@ body{background:radial-gradient(ellipse at top,rgba(122,80,180,.35),transparent 
 <p class="lema">Where Fandom Meets Fantasy</p>
 <p class="bajada">Podcast de anime, manga y cultura otaku en español, desde México. Cuatro otakus adultos, un debate por episodio y una pregunta para ti.</p>
 </header>
-<section class="seccion"><h2>Episodio nuevo</h2><ul class="enlaces">
-<li><a class="boton principal" href="https://youtu.be/glkm0otLmk0" rel="noopener" target="_blank"><span class="ico" aria-hidden="true">▶</span><span class="txt">Dragon Ball, Sailor Moon y Caballeros del Zodiaco<small>T2 E01 · el anime que nos hizo otakus</small></span></a></li>
-</ul></section><section class="seccion"><h2>Escucha y mira</h2><ul class="enlaces">
+<section class="seccion"><h2>Episodio nuevo</h2><div class="reproductor" data-yt="glkm0otLmk0"><button class="fachada" aria-label="Reproducir: Dragon Ball, Sailor Moon y Caballeros del Zodiaco"><img src="https://i.ytimg.com/vi/glkm0otLmk0/hqdefault.jpg" alt="" width="480" height="360"><span class="play" aria-hidden="true">▶</span></button></div><p class="titulo-ep">Dragon Ball, Sailor Moon y Caballeros del Zodiaco<small>T2 E01 · el anime que nos hizo otakus</small></p></section>
+<section class="seccion"><h2>Escúchalo aquí</h2><iframe class="spotify" src="https://open.spotify.com/embed/show/6U22zqOHs1H81TP92801DY?utm_source=generator&amp;theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify · Waifus Wonderland"></iframe></section><section class="seccion"><h2>Escucha y mira</h2><ul class="enlaces">
 <li><a class="boton" href="https://open.spotify.com/show/6U22zqOHs1H81TP92801DY" rel="noopener" target="_blank"><span class="ico" aria-hidden="true">🎧</span><span class="txt">Spotify<small>Audio y video</small></span></a></li>
 <li><a class="boton" href="https://www.youtube.com/@WaifusWonderland" rel="noopener" target="_blank"><span class="ico" aria-hidden="true">📺</span><span class="txt">YouTube<small>Episodios completos</small></span></a></li>
 <li><a class="boton" href="https://www.youtube.com/@WaifusWonderland/shorts" rel="noopener" target="_blank"><span class="ico" aria-hidden="true">⚡</span><span class="txt">Shorts<small>Los mejores momentos en 1 minuto</small></span></a></li>
@@ -67,6 +78,26 @@ body{background:radial-gradient(ellipse at top,rgba(122,80,180,.35),transparent 
 
 <section class="seccion"><h2>Pregunta de la semana</h2><div class="pregunta"><p>Se viene en el próximo episodio:</p><strong>¿Doblaje latino o subtítulos?</strong></div></section>
 </main>
+<script>
+(function(){
+  function cargar(cont,id,auto){
+    cont.dataset.yt=id;
+    cont.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0'+(auto?'&autoplay=1':'')+'" title="Reproductor de YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  }
+  var rep=document.querySelector('.reproductor');
+  if(!rep) return;
+  rep.addEventListener('click',function(e){ if(e.target.closest('.fachada')) cargar(rep,rep.dataset.yt,true); });
+  document.querySelectorAll('[data-cambia]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-cambia]').forEach(function(x){x.classList.remove('activo');});
+      b.classList.add('activo');
+      cargar(rep,b.dataset.cambia,true);
+      var t=document.querySelector('.titulo-ep'); if(t) t.innerHTML=b.dataset.titulo;
+      rep.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  });
+})();
+</script>
 <footer class="pie">
 <p>Un programa de <a href="../">SEMERENA_DEV.exe Studio Podcasts</a> · Voces, imágenes y música generadas con IA.</p>
 <p>Elevated Storytelling. Tech-Empowered Art.</p>
