@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEMERENA_DEV.exe Studio · Podcasts</title>
+<meta name="description" content="Los podcasts de SEMERENA_DEV.exe Studio: Waifus Wonderland, VHS to the Edge y Code Simp Bugs.">
+<meta property="og:title" content="SEMERENA_DEV.exe Studio · Podcasts">
+<meta property="og:description" content="Los podcasts de SEMERENA_DEV.exe Studio: Waifus Wonderland, VHS to the Edge y Code Simp Bugs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/SEM_apple-touch-icon_180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&family=Montserrat:ital,wght@0,800;0,900;1,600&family=Oswald:wght@600&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center}
+.pagina{width:min(560px,100% - 32px);padding:48px 0 32px;flex:1}
+.cabeza{text-align:center;margin-bottom:28px}
+.marca{font-family:var(--font-display);color:var(--brand);margin:0;line-height:1;letter-spacing:var(--tracking,0)}
+.lema{font-family:var(--font-lema);color:var(--lema);margin:.6rem 0 0}
+.bajada{color:var(--muted);margin:.9rem auto 0;max-width:42ch}
+.seccion{margin-top:26px}
+.seccion h2{font:600 .78rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.enlaces{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.boton{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 18px;border-radius:var(--radius);background:var(--surface);color:var(--text);text-decoration:none;border:1px solid var(--borde);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.boton:hover,.boton:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--glow,none)}
+.boton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.boton .ico{flex:0 0 28px;height:28px;display:grid;place-items:center;font-size:1.25rem}
+.boton .txt{display:flex;flex-direction:column}
+.boton small{color:var(--muted);font-size:.8rem}
+.boton.principal{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.boton.principal small{color:var(--on-accent);opacity:.8}
+.pregunta{padding:18px;border-radius:var(--radius);border:1px dashed var(--accent2,var(--accent));background:var(--surface)}
+.pregunta p{margin:0}
+.pregunta strong{display:block;color:var(--accent2,var(--accent));font-size:1.1rem;margin-top:4px}
+.pie{width:min(560px,100% - 32px);text-align:center;color:var(--muted);font-size:.82rem;padding:24px 0 36px}
+.pie a{color:var(--text)}
+.pendiente{opacity:.55}
+@media (prefers-reduced-motion:reduce){.boton{transition:none}.boton:hover{transform:none}}
+
+:root{--bg:#131C2D;--surface:#1B263B;--text:#F2F4F7;--muted:#8A93A3;--accent:#E8901C;--on-accent:#0A0F1A;--brand:#F2F4F7;--lema:#E8901C;--borde:#24324d;--radius:12px;
+--font-display:"Oswald",sans-serif;--font-body:"Inter",system-ui,sans-serif;--font-lema:"JetBrains Mono",ui-monospace,monospace;--font-mono:ui-monospace,monospace}
+.marca{font-size:clamp(2rem,8vw,2.8rem)} .marca .g{color:#D32F2F} .marca .d{color:#8A93A3} .marca .e{color:#E8901C;font-size:.8em}
+.tarjeta-marca{border-left:4px solid var(--c)}</style>
+</head>
+<body>
+<main class="pagina">
+<header class="cabeza">
+<h1 class="marca">SEMERENA<span class="g">_</span><span class="d">DEV</span><span class="e">.exe</span></h1>
+<p class="lema">Elevated Storytelling. Tech-Empowered Art.</p>
+<p class="bajada">El estudio creativo de SEMERENA_DEV: Rachel y Aria dirigen las historias; los cuatro hosts las cuentan.</p>
+</header>
+<section class="seccion"><h2>Nuestros podcasts</h2><ul class="enlaces">
+<li><a class="boton tarjeta-marca" style="--c:#3CD8FA" href="ww/"><span class="txt">Waifus Wonderland<small>Anime, manga y cultura otaku</small></span></a></li>
+<li><a class="boton tarjeta-marca" style="--c:#9E2A2B" href="vhs/"><span class="txt">VHS to the Edge<small>Cine de terror y slashers</small></span></a></li>
+<li><a class="boton tarjeta-marca" style="--c:#D32F2F" href="csb/"><span class="txt">Code Simp Bugs<small>Comedia · incluye Social Sparring</small></span></a></li>
+</ul></section>
+<section class="seccion"><h2>También</h2><ul class="enlaces">
+<li><a class="boton" href="https://semerena-sys-portafolio.pages.dev/" rel="noopener" target="_blank"><span class="ico" aria-hidden="true">⚙</span><span class="txt">SEMERENA_DEV.sys · Portafolio<small>Las apps de ingeniería</small></span></a></li>
+<li><a class="boton" href="https://github.com/SEMERENADEV" rel="noopener" target="_blank"><span class="ico" aria-hidden="true">⌘</span><span class="txt">GitHub · SEMERENADEV</span></a></li>
+</ul></section>
+</main>
+<footer class="pie"><p>© 2026 SEMERENA_DEV · Compiling logic. Rendering dreams.</p></footer>
+</body>
+</html>
